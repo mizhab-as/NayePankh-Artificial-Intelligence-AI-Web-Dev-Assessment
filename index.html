@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PankhAI Connect | NayePankh Intelligent Social Impact Hub</title>
+  <meta name="description" content="An interactive AI-powered web platform for NayePankh Foundation. Co-create social blueprints, chat with PankhAI assistant, and estimate impact.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Dynamic Particle Canvas Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">🪶</div>
+        <div class="brand-name-container">
+          <span class="brand-name">PankhAI</span>
+          <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">Impact Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <li>
+          <a class="nav-item active" data-tab="chat-tab">
+            <span class="nav-icon">🤖</span>
+            <span>PankhAI Assistant</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="planner-tab">
+            <span class="nav-icon">📊</span>
+            <span>Impact Planner</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="dashboard-tab">
+            <span class="nav-icon">📈</span>
+            <span>Impact Dashboard</span>
+          </a>
+        </li>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-settings" id="open-settings-btn">
+          <span>⚙️</span>
+          <span>AI Settings</span>
+        </button>
+
+        <div class="theme-toggle-container">
+          <span class="theme-label">☀️ Light Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="theme-switch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="dashboard-header">
+        <div class="header-title">
+          <h1 id="dashboard-title-text">PankhAI Assistant</h1>
+          <p id="dashboard-subtitle-text">Chat, volunteer alignment, and personalized impact co-creation</p>
+        </div>
+        <div class="api-badge simulation" id="api-status-badge">
+          <span>⚡</span>
+          <span id="api-status-text">Local Simulation</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: CHATBOT & ONBOARDING WORKFLOW -->
+      <section class="tab-content active" id="chat-tab">
+        <div class="chat-grid">
+          <!-- Chat Panel -->
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div class="chat-bot-info">
+                <div class="bot-avatar">AI</div>
+                <div class="bot-name-container">
+                  <span class="bot-name">PankhAI Assistant</span>
+                  <span class="bot-status" id="bot-status-text">Active</span>
+                </div>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary);" id="chat-memory-info">
+                Memory: 0 turns
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-messages" id="chat-messages-container">
+              <!-- Welcome message -->
+              <div class="message bot">
+                <div class="message-bubble">
+                  Namaste! I am <strong>PankhAI Assistant</strong>. I am here to help you learn about NayePankh Foundation's campaigns, or guide you through creating a volunteer plan. 
+                  <br><br>
+                  To design a custom volunteer blueprint, click <strong>"Start Guided Alignment"</strong> on the right!
+                </div>
+                <div class="message-meta">PankhAI • Just now</div>
+              </div>
+            </div>
+
+            <!-- Typing Bubble -->
+            <div class="typing-indicator" id="chat-typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <!-- Input area -->
+            <div class="chat-input-area">
+              <form class="chat-form" id="chat-submit-form" onsubmit="return false;">
+                <input type="text" class="chat-input" id="chat-user-input" placeholder="Ask about education, food drives, health campaigns..." autocomplete="off">
+                <button type="submit" class="btn-send" id="chat-send-btn">Send ⚡</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Onboarding sidebar -->
+          <div class="workflow-sidebar">
+            <div class="workflow-card">
+              <h3>Onboarding Flow</h3>
+              <p>Work step-by-step with PankhAI to align your skills with active community tasks. You will receive a personalized Social Impact Blueprint.</p>
+              
+              <div class="stepper" style="margin-bottom: 1.5rem;">
+                <div class="step-item" id="step-1">
+                  <div class="step-dot">1</div>
+                  <div class="step-label">Identify Candidate</div>
+                </div>
+                <div class="step-item" id="step-2">
+                  <div class="step-dot">2</div>
+                  <div class="step-label">Assess Skills</div>
+                </div>
+                <div class="step-item" id="step-3">
+                  <div class="step-dot">3</div>
+                  <div class="step-label">Cause Alignment</div>
+                </div>
+                <div class="step-item" id="step-4">
+                  <div class="step-dot">4</div>
+                  <div class="step-label">Blueprint Generated</div>
+                </div>
+              </div>
+
+              <button class="btn-workflow-trigger" id="workflow-action-btn">Start Guided Alignment</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SMART IMPACT PLANNER -->
+      <section class="tab-content" id="planner-tab">
+        <div class="planner-grid">
+          <!-- Input Calculator Panel -->
+          <div class="input-panel">
+            <div class="section-title-icon">
+              <span>📊</span>
+              <h2>Impact Planner</h2>
+            </div>
+            <p class="planner-description">
+              Select a NayePankh campaign and input your contribution target. Our AI engine will synthesize a custom execution blueprint.
+            </p>
+
+            <div class="form-group">
+              <label>1. Select Primary Cause</label>
+              <div class="cause-options">
+                <div class="cause-card active" data-cause="education">
+                  <span>🎓</span>
+                  <h4>Child Education</h4>
+                  <p>School enrollment & bags</p>
+                </div>
+                <div class="cause-card" data-cause="hygiene">
+                  <span>🩸</span>
+                  <h4>Hygiene & Health</h4>
+                  <p>Sanitary pad distribution</p>
+                </div>
+                <div class="cause-card" data-cause="necessities">
+                  <span>🍲</span>
+                  <h4>Basic Necessities</h4>
+                  <p>Ration kits & stray food</p>
+                </div>
+                <div class="cause-card" data-cause="animal">
+                  <span>🐾</span>
+                  <h4>Animal Relief</h4>
+                  <p>Stray rescues & shelters</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 0.5rem;">
+              <label>2. Contribution Mode</label>
+              <div style="display: flex; gap: 1rem; margin-top: 0.25rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; text-transform: none; cursor: pointer;">
+                  <input type="radio" name="input-mode" value="donation" checked style="accent-color: var(--accent-cyan);"> Financial Donation (₹)
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; text-transform: none; cursor: pointer;">
+                  <input type="radio" name="input-mode" value="hours" style="accent-color: var(--accent-cyan);"> Volunteer Hours
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group input-slider-container">
+              <div class="slider-header">
+                <label id="slider-label-text">Donation Amount</label>
+                <span class="value-display" id="slider-value-display">₹ 1,500</span>
+              </div>
+              <input type="range" class="range-slider" id="planner-range-slider" min="500" max="25000" step="500" value="1500">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+                <span id="slider-min-text">₹ 500</span>
+                <span id="slider-max-text">₹ 25,000</span>
+              </div>
+            </div>
+
+            <button class="btn-generate-plan" id="generate-blueprint-btn">Synthesize Impact Blueprint ⚙️</button>
+          </div>
+
+          <!-- Output Blueprint Panel -->
+          <div class="output-panel">
+            <div class="blueprint-header">
+              <div class="blueprint-title" id="blueprint-title-label">Impact Synthesis</div>
+              <div class="blueprint-meta" id="blueprint-meta-label">Ready to synthesize</div>
+            </div>
+
+            <div class="blueprint-body" id="blueprint-body-content">
+              <div class="blueprint-placeholder" id="blueprint-placeholder">
+                <span>⚡</span>
+                <p>Select settings and press <strong>"Synthesize Impact Blueprint"</strong> to see AI projections and execution roadmap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: IMPACT DASHBOARD & CERTIFICATE -->
+      <section class="tab-content" id="dashboard-tab">
+        <div class="dashboard-grid">
+          <!-- Stat Card 1 -->
+          <div class="dashboard-card education">
+            <div class="card-top">
+              <div class="card-icon-wrapper">🎓</div>
+              <div class="card-tag">Education</div>
+            </div>
+            <div class="card-metrics">
+              <span class="metric-value" id="stat-edu-val">240</span>
+              <span class="metric-label">Children Enrolled</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Target: 500 Children</div>
+            <div class="card-progress">
+              <div class="progress-fill" id="stat-edu-progress" style="width: 48%;"></div>
+            </div>
+          </div>
+
+          <!-- Stat Card 2 -->
+          <div class="dashboard-card hygiene">
+            <div class="card-top">
+              <div class="card-icon-wrapper">🩸</div>
+              <div class="card-tag">Health & Hygiene</div>
+            </div>
+            <div class="card-metrics">
+              <span class="metric-value" id="stat-hyg-val">1,250</span>
+              <span class="metric-label">Hygiene Kits Distributed</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Target: 3,000 Kits</div>
+            <div class="card-progress">
+              <div class="progress-fill" id="stat-hyg-progress" style="width: 41%;"></div>
+            </div>
+          </div>
+
+          <!-- Stat Card 3 -->
+          <div class="dashboard-card necessities">
+            <div class="card-top">
+              <div class="card-icon-wrapper">🍲</div>
+              <div class="card-tag">Basic Necessities</div>
+            </div>
+            <div class="card-metrics">
+              <span class="metric-value" id="stat-nec-val">4,800</span>
+              <span class="metric-label">Meals Served</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Target: 10,000 Meals</div>
+            <div class="card-progress">
+              <div class="progress-fill" id="stat-nec-progress" style="width: 48%;"></div>
+            </div>
+          </div>
+
+          <!-- Stat Card 4 -->
+          <div class="dashboard-card volunteers">
+            <div class="card-top">
+              <div class="card-icon-wrapper">🤝</div>
+              <div class="card-tag">Volunteers</div>
+            </div>
+            <div class="card-metrics">
+              <span class="metric-value" id="stat-vol-val">680</span>
+              <span class="metric-label">Aligned Interns</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Target: 1,000 Aligned</div>
+            <div class="card-progress">
+              <div class="progress-fill" id="stat-vol-progress" style="width: 68%;"></div>
+            </div>
+          </div>
+
+          <!-- Certificate Section -->
+          <div class="cert-section">
+            <div class="cert-form">
+              <div class="cert-title">Social Impact Certificate</div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                After completing the volunteer alignment or impact planner, generate a customized **Certificate of Support** showcasing your contribution to NayePankh's initiatives.
+              </p>
+
+              <div class="form-group">
+                <label for="cert-name">Full Name</label>
+                <input type="text" class="chat-input" id="cert-name" placeholder="Enter name for certificate" value="NayePankh Supporter">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-role">Select Role/Title</label>
+                <select class="chat-input" id="cert-role" style="background: var(--bg-tertiary); cursor: pointer;">
+                  <option value="AI Social Impact Advocate">AI Social Impact Advocate</option>
+                  <option value="NayePankh Youth Ambassador">NayePankh Youth Ambassador</option>
+                  <option value="Technology & AI Innovator">Technology & AI Innovator</option>
+                  <option value="Community Support Supporter">Community Support Supporter</option>
+                </select>
+              </div>
+
+              <button class="btn-download-cert" id="generate-cert-preview-btn">Generate Preview 🖼️</button>
+            </div>
+
+            <!-- Preview Canvas Card -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="cert-preview-container">
+                <canvas id="cert-canvas"></canvas>
+              </div>
+              <button class="btn-download-cert" id="download-cert-btn" style="background: var(--gradient-secondary); box-shadow: var(--shadow-neon-cyan);">
+                Download Certificate PNG 📥
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings / API Configuration Modal -->
+  <div class="modal" id="settings-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ AI Engine Configuration</h3>
+        <button class="btn-close" id="close-settings-btn">&times;</button>
+      </div>
+      <div class="api-key-input-container">
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">
+          PankhAI operates in two modes:
+          <br><br>
+          1. <strong>Local Simulation Mode</strong> (No Key Needed): Runs pre-designed responsive templates client-side.
+          <br>
+          2. <strong>Gemini Live Mode</strong>: Connects directly to Google's official Gemini API. You must provide a valid Gemini API Key.
+        </p>
+
+        <div class="form-group">
+          <label>Engine Mode</label>
+          <div style="display: flex; gap: 1.5rem; margin-top: 0.25rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; text-transform: none; cursor: pointer;">
+              <input type="radio" name="api-mode" value="simulation" checked style="accent-color: var(--accent-purple);"> Local Simulation
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; text-transform: none; cursor: pointer;">
+              <input type="radio" name="api-mode" value="live" style="accent-color: var(--accent-purple);"> Live Gemini API
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="api-key-input-group" style="display: none;">
+          <label for="gemini-api-key">Gemini API Key</label>
+          <input type="password" class="chat-input" id="gemini-api-key" placeholder="AIzaSy...">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+            Your API Key is kept entirely in browser memory (`localStorage`) and sent only to Google's API servers.
+          </div>
+        </div>
+
+        <button class="btn-save-settings" id="save-settings-btn">Save Configurations ⚡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Code Scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

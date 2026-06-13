@@ -1,0 +1,23 @@
+{
+  "name": "pankh-ai",
+  "version": "1.0.0",
+  "description": "PankhAI: NayePankh's Intelligent Social Impact Hub",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "nayepankh",
+    "ngo",
+    "ai",
+    "chatbot",
+    "web-dev"
+  ],
+  "author": "Intern Candidate",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
